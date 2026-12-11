@@ -6,11 +6,11 @@
 
 ## 1. Modelo de colaboración
 
-La rama `main` es la línea integrada. Las cuatro ramas `feat/*` son **permanentes** y tienen responsables funcionales distintos, aunque compartan nomenclatura con funcionalidades:
+La rama `main` es la línea integrada. Las cuatro ramas de área son **permanentes** y tienen responsables funcionales distintos.
 
 | Base y destino habitual | Área | Trabajo propio |
 |---|---|---|
-| `feat/vision` | Percepción y decisión | RGB-D, detección de cáliz, XYZ superficial, accesibilidad, selección, trayectorias candidatas |
+| `vision_arm` | Percepción y decisión | RGB-D, detección de cáliz, XYZ superficial, accesibilidad, selección, trayectorias candidatas |
 | `feat/arm` | Manipulador | Cinemática, límites, aceptación/rechazo y control supervisado |
 | `feat/locomotion` | Locomoción | Plataforma principal, estado, control, localización y navegación futura |
 | `feat/2WD` | Banco experimental | Comunicaciones, motores, protocolo, seguridad y pruebas del chasis 2WD |
@@ -24,7 +24,7 @@ Crea ramas cortas a partir de la **rama destino** y expresa el cambio en su nomb
 
 | Rama temporal | Base y PR destino |
 |---|---|
-| `feature/vision-depth-validity` | `feat/vision` |
+| `feature/vision-depth-validity` | `vision_arm` |
 | `fix/arm-reject-stale-targets` | `feat/arm` |
 | `test/locomotion-feedback` | `feat/locomotion` |
 | `experiment/2WD-serial-protocol` | `feat/2WD` |

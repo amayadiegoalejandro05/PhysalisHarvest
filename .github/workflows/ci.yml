@@ -2,7 +2,7 @@ name: Verificación inicial
 
 on:
   pull_request:
-    branches: [main, feat/vision, feat/arm, feat/locomotion, feat/2WD]
+    branches: [main, vision_arm, feat/arm, feat/locomotion, feat/2WD]
   push:
     branches: [main]
   workflow_dispatch:

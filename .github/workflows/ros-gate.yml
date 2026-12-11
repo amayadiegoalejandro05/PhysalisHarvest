@@ -2,7 +2,7 @@ name: Puerta ROS aislada
 
 on:
   pull_request:
-    branches: [main, feat/vision, feat/arm, feat/locomotion, feat/2WD]
+    branches: [main, vision_arm, feat/arm, feat/locomotion, feat/2WD]
     paths:
       - scripts/run_ros_tests.sh
       - scripts/probe_ros_test_gate.sh

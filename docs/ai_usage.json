@@ -154,6 +154,29 @@
       ],
       "human_intervention": "El responsable seleccionó y copió los documentos preparados con asistencia de ChatGPT. Codex auditó y preparó el PR para revisión humana.",
       "verification": "Comparación SHA-256, validación de dos bloques Mermaid, verificadores de repositorio y contexto Git y pruebas unitarias."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-11",
+      "artifact_type": "alineación de gobernanza, CI, verificador Git, pruebas y documentación",
+      "paths": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/ros-gate.yml",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "docs/pruebas/ci.md",
+        "docs/pruebas/verificacion-local.md",
+        "ros2_ws/src/robot_percepcion_decision/AGENTS.md",
+        "ros2_ws/src/robot_interfaces/AGENTS.md",
+        "scripts/check_git_context.py",
+        "tests/test_verificadores.py",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "Alcance y publicación del PR autorizados por el responsable. Revisión e integración humanas pendientes.",
+      "verification": "Verificadores de repositorio y contexto Git, pruebas unitarias, validación YAML, sintaxis Bash y revisión del diff. Consultar resultados en el PR."
     }
   ]
 }

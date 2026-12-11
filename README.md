@@ -265,7 +265,7 @@ Las carpetas muestran áreas de responsabilidad; pueden existir sin un paquete R
 | Rama permanente | Responsabilidad |
 |---|---|
 | `main` | Base compartida e integración revisada |
-| `feat/vision` | Percepción y decisión |
+| `vision_arm` | Percepción y decisión |
 | `feat/arm` | Manipulación |
 | `feat/locomotion` | Locomoción |
 | `feat/2WD` | Banco experimental de recepción de coordenadas ROS 2 y actuación móvil |

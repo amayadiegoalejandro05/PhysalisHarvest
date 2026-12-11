@@ -19,3 +19,5 @@ Codex asistió en la clasificación de rutas y el procedimiento de sincronizaci�
 Codex asistió en los cambios de nomenclatura, CI, verificador de contexto Git, pruebas y documentación de PhysalisHarvest. El responsable definió los requisitos y conserva la revisión e integración. Los resultados se registran en el PR de migración.
 
 Registro de integración del 19 de noviembre de 2026. ChatGPT asistió en la preparación de `AGENTS.md`, `CONTRIBUTING.md` y `README.md` v2. El responsable seleccionó y copió las versiones al clon local. Codex auditó su coherencia, comprobó la integridad y la sintaxis Mermaid, preparó correcciones mínimas y ejecutó los verificadores y las pruebas unitarias para el PR documental. La revisión y la fusión corresponden al responsable.
+
+Registro I07B del 11 de diciembre de 2026. Codex preparó la alineación de CI, gobernanza, verificador Git, pruebas y documentación tras el renombrado de `feat/vision` a `vision_arm`. El responsable definió el alcance y autorizó el PR. La revisión e integración corresponden al equipo. El PR registra los comandos y resultados de verificación.
