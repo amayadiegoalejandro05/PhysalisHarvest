@@ -1,6 +1,6 @@
 ## Rama fuente y destino
 
-Indique las ramas y SHA. Destinos permanentes: `main`, `feat/vision`, `feat/arm`, `feat/locomotion` y `feat/2WD`.
+Indique las ramas y SHA. Destinos permanentes: `main`, `vision_arm`, `feat/arm`, `feat/locomotion` y `feat/2WD`.
 
 ## Subsistema afectado
 

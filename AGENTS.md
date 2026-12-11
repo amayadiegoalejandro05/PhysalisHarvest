@@ -45,7 +45,7 @@ Estos comandos son para el **entorno Python disponible** y desde la raíz; en Li
 
 | Área | Rama permanente | Responsabilidad principal | Lo que no debe declarar sin evidencia |
 |---|---|---|---|
-| Visión y decisión | `feat/vision` | RGB-D, detección de cáliz, recuperación XYZ, accesibilidad, selección, ruta cartesiana candidata y publicación ROS 2 | Centro de la baya, madurez, corte, cinemática del brazo o cosecha ejecutada |
+| Visión y decisión | `vision_arm` | RGB-D, detección de cáliz, recuperación XYZ, accesibilidad, selección, ruta cartesiana candidata y publicación ROS 2 | Centro de la baya, madurez, corte, cinemática del brazo o cosecha ejecutada |
 | Brazo/manipulación | `feat/arm` | Modelo, cinemática, límites, factibilidad, control y efector cuando se implementen | Que una ruta propuesta por visión es ejecutable o físicamente completada |
 | Locomoción | `feat/locomotion` | Plataforma móvil, control, localización y navegación según decisiones del equipo | Movimiento, odometría o autonomía todavía no observados |
 | Banco 2WD | `feat/2WD` | Ensayos incrementales de comunicación, comandos, control básico y parada de un chasis de dos ruedas motrices | Navegación autónoma, localización métrica o integración definitiva con la base del robot |
@@ -55,7 +55,7 @@ Estos comandos son para el **entorno Python disponible** y desde la raíz; en Li
 
 La etiqueta YOLO `calyx` identifica el **cáliz visible**; no prueba por sí misma madurez, centro de fruta ni ubicación de pedúnculo. XYZ designa inicialmente un **punto superficial**. No mezcles campañas experimentales de modelos diferentes ni metas opcionales de Gazebo con criterios obligatorios de grado.
 
-Los experimentos independientes de [`astra-rgbd-ros2-integration`](https://github.com/amayadiegoalejandro05/astra-rgbd-ros2-integration) pueden servir de antecedente **externo**, pero sus métricas y paquetes no constituyen resultados ni dependencias incorporadas automáticamente a PhysalisHarvest. El historial experimental descartado de antiguas ramas de visión **no** es evidencia activa de `feat/vision`.
+Los experimentos independientes de [`astra-rgbd-ros2-integration`](https://github.com/amayadiegoalejandro05/astra-rgbd-ros2-integration) pueden servir de antecedente **externo**, pero sus métricas y paquetes no constituyen resultados ni dependencias incorporadas automáticamente a PhysalisHarvest. El historial experimental descartado de antiguas ramas de visión **no** es evidencia activa de `vision_arm`.
 
 ## 3. Fronteras de software y propiedad de rutas
 
@@ -72,9 +72,9 @@ Las carpetas reservadas **no son paquetes ROS 2** hasta contener manifiestos y e
 
 ## 4. Ramas, PR y operaciones Git
 
-Ramas permanentes autorizadas: `main`, `feat/vision`, `feat/arm`, `feat/locomotion`, `feat/2WD`. Aunque comiencen por `feat/`, **son ramas permanentes de área**, no ramas temporales descartables.
+Ramas permanentes autorizadas: `main`, `vision_arm`, `feat/arm`, `feat/locomotion`, `feat/2WD`. Las cuatro ramas de área son permanentes, incluidas las que conservan el prefijo `feat/`.
 
-- Trabajo local de área: rama temporal corta nacida de su rama permanente, por ejemplo `experiment/2WD-serial-link` → PR a `feat/2WD`, o `feature/vision-targets` → PR a `feat/vision`.
+- Trabajo local de área: rama temporal corta nacida de su rama permanente, por ejemplo `experiment/2WD-serial-link` → PR a `feat/2WD`, o `feature/vision-targets` → PR a `vision_arm`.
 - Documentación global, políticas, CI, contratos compartidos: rama temporal nacida de `main`, por ejemplo `chore/core-documentation-v2` → PR a `main`.
 - Prefijos temporales reconocidos por el verificador actual: `feature/`, `fix/`, `experiment/`, `test/`, `chore/`. Usa nombres que expresen el área y el cambio. No asumas que `docs/` o `feat/otra-rama` sean válidos.
 - Ramas de subsistema → `main` por PR revisado cuando corresponda integrar. Sincronización de `main` hacia áreas también por el procedimiento de `CONTRIBUTING.md`.

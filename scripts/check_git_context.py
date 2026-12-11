@@ -10,7 +10,7 @@ from check_common import Report, git
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = 'github.com/amayadiegoalejandro05/PhysalisHarvest'
 PERMANENT_BRANCHES = {
-    'feat/vision': 'vision',
+    'vision_arm': 'vision',
     'feat/arm': 'brazo',
     'feat/locomotion': 'locomocion',
     'feat/2WD': 'locomocion',
@@ -18,7 +18,7 @@ PERMANENT_BRANCHES = {
 SUBSYSTEMS = set(PERMANENT_BRANCHES.values())
 TEMPORARY_BRANCH = re.compile(r'(feature|fix|experiment|test|chore)/[A-Za-z0-9._/-]+')
 AREA_BRANCHES = {
-    'vision': 'feat/vision',
+    'vision': 'vision_arm',
     'arm': 'feat/arm',
     'brazo': 'feat/arm',
     'locomotion': 'feat/locomotion',
@@ -142,7 +142,7 @@ def check(root, target=None, subsystem=None, environ=None):
             target_ref = candidate
         else:
             report.add('GIT-TARGET-REF', 'FAIL', 'El destino debe identificar una rama de origin.',
-                       'Indicar el nombre de la rama remota, por ejemplo feat/vision.')
+                       'Indicar el nombre de la rama remota, por ejemplo vision_arm.')
     main_ref = ORIGIN_REF + 'main'
     compare('GIT-TARGET-DIVERGENCE', target_ref, 'Destino')
     if target_ref != main_ref:
@@ -219,7 +219,7 @@ def check(root, target=None, subsystem=None, environ=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
-    parser.add_argument('--target', help='Rama destino, por ejemplo main o feat/vision')
+    parser.add_argument('--target', help='Rama destino, por ejemplo main o vision_arm')
     parser.add_argument('--subsystem', choices=sorted(SUBSYSTEMS))
     parser.add_argument('--json', type=Path)
     args = parser.parse_args()

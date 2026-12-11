@@ -227,7 +227,7 @@ class GitChecks(unittest.TestCase):
 
     def test_permanent_branches_target_main(self):
         for name, area in (
-            ('feat/vision', 'vision'), ('feat/arm', 'brazo'),
+            ('vision_arm', 'vision'), ('feat/arm', 'brazo'),
             ('feat/locomotion', 'locomocion'), ('feat/2WD', 'locomocion'),
         ):
             with self.subTest(branch=name):
@@ -239,15 +239,28 @@ class GitChecks(unittest.TestCase):
                 self.assertEqual('GIT-2WD' in entries, name == 'feat/2WD')
                 self.git('switch', '-q', 'main')
 
-    def test_2wd_branch_is_case_sensitive(self):
-        self.git('switch', '-qc', 'feat/2wd')
-        result = states(check_git_context.check(self.root, environ={}))
-        self.assertEqual(result['GIT-SUBSYSTEM'], 'FAIL')
-        self.assertNotIn('GIT-2WD', result)
+    def test_vision_arm_tracks_origin(self):
+        self.git('update-ref', 'refs/remotes/origin/vision_arm', 'HEAD')
+        self.git('switch', '-q', '-c', 'vision_arm', '--track', 'origin/vision_arm')
+        report = check_git_context.check(self.root, target='vision_arm', subsystem='vision', environ={})
+        entries = {entry['id']: entry for entry in report.checks}
+        self.assertEqual(entries['GIT-SUBSYSTEM']['status'], 'PASS')
+        for key in ('GIT-UPSTREAM', 'GIT-TRACKING-DIVERGENCE', 'GIT-TARGET-DIVERGENCE'):
+            self.assertEqual(entries[key]['status'], 'PASS')
+            self.assertIn('origin/vision_arm', entries[key]['explanation'])
+
+    def test_unknown_branches_are_rejected(self):
+        for name in ('feat/2wd', 'feat/unknown', 'unknown'):
+            with self.subTest(branch=name):
+                self.git('switch', '-qc', name)
+                result = states(check_git_context.check(self.root, environ={}))
+                self.assertEqual(result['GIT-SUBSYSTEM'], 'FAIL')
+                self.assertNotIn('GIT-2WD', result)
+                self.git('switch', '-q', 'main')
 
     def test_temporary_branch_infers_destination_and_pr_base_takes_precedence(self):
         for source, destination in (
-            ('feature/vision-demo', 'feat/vision'), ('fix/arm-demo', 'feat/arm'),
+            ('feature/vision-demo', 'vision_arm'), ('fix/arm-demo', 'feat/arm'),
             ('test/locomotion-demo', 'feat/locomotion'), ('experiment/2WD-demo', 'feat/2WD'),
         ):
             with self.subTest(source=source):
@@ -312,6 +325,38 @@ class GitChecks(unittest.TestCase):
         env = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'pull_request', 'GITHUB_HEAD_REF': 'feature/vision-test', 'GITHUB_BASE_REF': 'main'}
         result = states(check_git_context.check(self.root, environ=env))
         self.assertEqual(result['GIT-TARGET-DIVERGENCE'], 'SKIP')
+
+
+class WorkflowChecks(unittest.TestCase):
+    def test_triggers_match_permanent_branches_and_preserve_event_scope(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest('PyYAML no disponible')
+
+        workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
+        permanent = {'main', *check_git_context.PERMANENT_BRANCHES}
+        gate_paths = [
+            'scripts/run_ros_tests.sh',
+            'scripts/probe_ros_test_gate.sh',
+            '.github/workflows/ros-gate.yml',
+        ]
+        for filename in ('ci.yml', 'ros-gate.yml'):
+            with self.subTest(workflow=filename):
+                events = yaml.load((workflows / filename).read_text(encoding='utf-8'),
+                                   Loader=yaml.BaseLoader)['on']
+                self.assertEqual(set(events), {'pull_request', 'push', 'workflow_dispatch'})
+                pull_request = events['pull_request']
+                self.assertCountEqual(pull_request['branches'], permanent)
+                self.assertIn('vision_arm', pull_request['branches'])
+                self.assertEqual(events['workflow_dispatch'], '')
+                if filename == 'ros-gate.yml':
+                    self.assertEqual(set(pull_request), {'branches', 'paths'})
+                    self.assertCountEqual(pull_request['paths'], gate_paths)
+                    self.assertEqual(events['push'], {'branches': ['main'], 'paths': gate_paths})
+                else:
+                    self.assertEqual(set(pull_request), {'branches'})
+                    self.assertEqual(events['push'], {'branches': ['main']})
 
 
 class RosInventoryChecks(unittest.TestCase):
