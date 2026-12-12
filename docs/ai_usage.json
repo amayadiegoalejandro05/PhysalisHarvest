@@ -199,6 +199,18 @@
       ],
       "human_intervention": "Alcance y publicación autorizados por el responsable. Revisión académica y técnica pendiente.",
       "verification": "Contraste con el V3, revisión del diff y verificadores del repositorio y contexto Git. Consultar resultados en el PR."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-11",
+      "artifact_type": "corrección documental del protocolo experimental",
+      "paths": [
+        "docs/vision_arm/PROTOCOLO_EXPERIMENTAL.md",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "El responsable indicó el alcance de desarrollo, piloto y evaluación final y autorizó actualizar el PR #20. Revisión académica pendiente.",
+      "verification": "Revisión del diff y de la coherencia del protocolo, validación del registro JSON y comprobación de contexto Git."
     }
   ]
 }

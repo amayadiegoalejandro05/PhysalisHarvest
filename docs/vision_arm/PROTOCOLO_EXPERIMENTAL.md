@@ -4,7 +4,10 @@ Estado `PROYECTADO`. El [alcance y requisitos](ALCANCE_Y_REQUISITOS.md) vincula 
 
 ## Escenas, comparaciones y referencia
 
-- Separar escenas de desarrollo, piloto y evaluación final sin compartir configuraciones dependientes. Usar desarrollo para el ajuste y piloto para caracterizar condiciones y fijar criterios, sin ajustar algoritmos ni umbrales con datos del piloto.
+- Separar las escenas de desarrollo, piloto y evaluación final sin compartir configuraciones dependientes.
+- **Desarrollo:** usar sus escenas para implementar y ajustar los módulos.
+- **Piloto:** caracterizar las condiciones, ajustar los parámetros, incluidos los umbrales, establecer los criterios de aceptación y determinar el tamaño muestral. Al finalizar el piloto, congelar los algoritmos, los parámetros y los criterios.
+- **Evaluación final:** usar escenas independientes de las de desarrollo y piloto. Aplicar los algoritmos, parámetros y criterios congelados sin reajustes durante la evaluación ni a partir de sus resultados.
 - Usar la escena independiente como unidad principal. Identificar agrupaciones por planta o configuración compartida y utilizar una escena por grupo dependiente en el contraste principal. Los frutos de una escena son unidades observables y las capturas repetidas son repeticiones técnicas.
 - Registrar iluminación, distancia, oclusión, agrupamiento, obstáculos y restricciones de aproximación. Ensayar inicialmente condiciones nominales y luego representativas, con plantas reales cuando sea viable. Controlar los factores por bloque y documentar variaciones.
 - Para OE1, medir independientemente puntos físicamente identificables. Verificar que la estimación corresponde al mismo punto de referencia en un marco común. En frutos, calcular error absoluto solo cuando esa correspondencia se pueda confirmar. Medir repetibilidad, resolución e incertidumbre del procedimiento.
