@@ -4,7 +4,9 @@ La política general está en [AGENTS.md](../../../AGENTS.md); las [interfaces p
 
 ## Alcance
 
-Responsabilidad: RGB-D, detección del cáliz, XYZ superficial, accesibilidad, selección y trayectoria cartesiana candidata. No controla motores, no resuelve la cinemática del manipulador ni ejecuta cosecha. El XYZ del cáliz es un punto superficial, no el centro de la baya.
+Responsabilidad: RGB-D, detección del cáliz, XYZ superficial, selección por accesibilidad geométrica y cinemática, planificación verificada con el modelo acordado, ROS 2 y aproximación física supervisada en coordinación con brazo. El equipo de brazo conserva el diseño y el control de bajo nivel del manipulador principal. El XYZ del cáliz es un punto superficial, no el centro de la baya.
+
+Consulte el [alcance y requisitos V3](../../../docs/vision_arm/ALCANCE_Y_REQUISITOS.md) y el [protocolo experimental](../../../docs/vision_arm/PROTOCOLO_EXPERIMENTAL.md).
 
 ## Trabajo y evidencia
 
