@@ -64,7 +64,7 @@ flowchart TB
 
 | Capa | Pregunta que resuelve | Resultado esperado |
 |---|---|---|
-| **Percepción y decisión** | ¿Qué objetivo existe, dónde está y es abordable? | Observación 3D, decisión de selección y propuesta de aproximación |
+| **Percepción y decisión** | ¿Qué objetivo existe, dónde está y es abordable? | Observación 3D, selección y trayectoria de aproximación verificada con el modelo acordado |
 | **Manipulación** | ¿Puede el brazo alcanzar el objetivo de forma segura? | Evaluación de factibilidad, trayectoria ejecutable si corresponde y estado del manipulador |
 | **Locomoción** | ¿Dónde debe situarse la plataforma y cómo desplazarse? | Objetivo de posicionamiento, control de movimiento y estado de la base |
 | **Integración ROS 2** | ¿Cómo intercambiar datos, restricciones y resultados sin ambigüedades? | Contratos, transformaciones de marcos, sincronización, confirmaciones y gestión de fallos |
@@ -78,11 +78,11 @@ La selección visual no autoriza un movimiento; el brazo y la plataforma deben v
 <details open>
 <summary><strong>Del sensor al objetivo geométrico</strong></summary>
 
-Se estudia la adquisición RGB-D, la detección visual, la correspondencia imagen–profundidad y la obtención de coordenadas tridimensionales referidas a un marco documentado. La decisión debe considerar accesibilidad, obstáculos, calidad de los datos y criterios explícitos de selección.
+Se estudia la adquisición RGB-D, la detección visual, la correspondencia imagen–profundidad y la obtención de coordenadas tridimensionales referidas a un marco documentado. La decisión considera accesibilidad, obstáculos, calidad de los datos y restricciones cinemáticas del manipulador. El equipo de visión planifica y comprueba la aproximación con el modelo acordado con brazo.
 
-**Salidas objetivo:** observaciones trazables, coordenadas con marco y tiempo, decisión aceptada/rechazada, y aproximación cartesiana **candidata** para su evaluación por el manipulador.
+**Salidas objetivo:** observaciones trazables, coordenadas con marco y tiempo, decisión aceptada/rechazada, y trayectoria de aproximación comprobada geométrica y cinemáticamente, comunicada mediante ROS 2 para que el manipulador decida su aceptación y ejecución.
 
-**Evaluación:** exactitud y dispersión de localización 3D frente a referencia independiente, profundidad válida, desempeño de detección, calidad de selección, latencia y razones de rechazo. Detectar el cáliz visible no equivale a estimar el centro de la baya, madurez ni punto de corte.
+**Evaluación:** localización 3D frente a referencia independiente, comparación pareada de selección frente a menor distancia 3D, factibilidad de la trayectoria y aproximación física supervisada. El equipo de brazo conserva el diseño y control de bajo nivel del manipulador principal. Consulte el [alcance V3 y sus requisitos](docs/vision_arm/ALCANCE_Y_REQUISITOS.md). Detectar el cáliz visible no equivale a estimar el centro de la baya, madurez ni punto de corte.
 
 </details>
 
@@ -176,7 +176,7 @@ El proyecto adopta **integración incremental por subsistema**. La demostración
 
 | Línea de trabajo | Desarrollo incremental | Evidencia requerida |
 |---|---|---|
-| **Percepción** | Captura, calibración, localización 3D, accesibilidad y selección | Datos, referencia independiente, error/dispersiones, detecciones, rechazos y tiempo |
+| **Percepción** | Captura, calibración, localización 3D, selección, planificación de aproximación y comunicación ROS 2 | Error 3D, comparación pareada, trayectorias y evidencia de aproximación física supervisada |
 | **Manipulación** | Modelado, cinemática, factibilidad, trayectorias, ejecución segura | Configuración, límites, colisiones, error de posición, fallos y estados |
 | **Locomoción** | Accionamiento, comunicación, posicionamiento, control y planificación | Referencia de posición, error de llegada, repetibilidad, paradas y logs |
 | **Integración** | Contratos ROS 2, pruebas productor–consumidor, coordinación y simulación | Frames, unidades, timestamps, QoS, trazas, escenarios y casos de fallo |

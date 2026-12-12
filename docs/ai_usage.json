@@ -177,6 +177,40 @@
       ],
       "human_intervention": "Alcance y publicación del PR autorizados por el responsable. Revisión e integración humanas pendientes.",
       "verification": "Verificadores de repositorio y contexto Git, pruebas unitarias, validación YAML, sintaxis Bash y revisión del diff. Consultar resultados en el PR."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-11",
+      "artifact_type": "alineación documental con el anteproyecto V3",
+      "paths": [
+        "AGENTS.md",
+        "README.md",
+        "docs/arquitectura/README.md",
+        "docs/integracion/README.md",
+        "ros2_ws/src/robot_percepcion_decision/README.md",
+        "ros2_ws/src/robot_percepcion_decision/AGENTS.md",
+        "docs/vision_arm/ALCANCE_Y_REQUISITOS.md",
+        "docs/vision_arm/ARQUITECTURA.md",
+        "docs/vision_arm/ESTADO_DEL_PROYECTO.md",
+        "docs/vision_arm/PROTOCOLO_EXPERIMENTAL.md",
+        "docs/vision_arm/ROADMAP.md",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "Alcance y publicación autorizados por el responsable. Revisión académica y técnica pendiente.",
+      "verification": "Contraste con el V3, revisión del diff y verificadores del repositorio y contexto Git. Consultar resultados en el PR."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-11",
+      "artifact_type": "corrección documental del protocolo experimental",
+      "paths": [
+        "docs/vision_arm/PROTOCOLO_EXPERIMENTAL.md",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "El responsable indicó el alcance de desarrollo, piloto y evaluación final y autorizó actualizar el PR #20. Revisión académica pendiente.",
+      "verification": "Revisión del diff y de la coherencia del protocolo, validación del registro JSON y comprobación de contexto Git."
     }
   ]
 }

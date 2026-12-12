@@ -45,13 +45,13 @@ Estos comandos son para el **entorno Python disponible** y desde la raíz; en Li
 
 | Área | Rama permanente | Responsabilidad principal | Lo que no debe declarar sin evidencia |
 |---|---|---|---|
-| Visión y decisión | `vision_arm` | RGB-D, detección de cáliz, recuperación XYZ, accesibilidad, selección, ruta cartesiana candidata y publicación ROS 2 | Centro de la baya, madurez, corte, cinemática del brazo o cosecha ejecutada |
+| Visión y decisión | `vision_arm` | RGB-D, detección de cáliz, recuperación XYZ, accesibilidad, selección, planificación verificada en modelo, comunicación ROS 2 y evaluación de aproximación física supervisada | Centro de la baya, madurez, corte, factibilidad o aproximación física sin evidencia |
 | Brazo/manipulación | `feat/arm` | Modelo, cinemática, límites, factibilidad, control y efector cuando se implementen | Que una ruta propuesta por visión es ejecutable o físicamente completada |
 | Locomoción | `feat/locomotion` | Plataforma móvil, control, localización y navegación según decisiones del equipo | Movimiento, odometría o autonomía todavía no observados |
 | Banco 2WD | `feat/2WD` | Ensayos incrementales de comunicación, comandos, control básico y parada de un chasis de dos ruedas motrices | Navegación autónoma, localización métrica o integración definitiva con la base del robot |
 | Integración transversal | Cambios coordinados hacia `main` | Interfaces ROS 2, marcos TF, launch conjunto, observabilidad, CI y ensayos productor/consumidor | Que recibir datos autoriza actuadores o verifica una cadena completa |
 
-**Límite del trabajo de grado de visión/decisión:** producir y caracterizar objetivos 3D a partir de percepción, evaluar accesibilidad, escoger objetivos, proponer trayectorias cartesianas y comunicarlas por ROS 2. No exige construir un brazo, cortar frutos ni lograr una cosecha real. No traslades estas obligaciones a visión por defecto ni desplaces el alcance de los otros equipos.
+**Límite del trabajo de grado de visión/decisión:** el [alcance V3](docs/vision_arm/ALCANCE_Y_REQUISITOS.md) incluye localización 3D, selección bajo restricciones geométricas y cinemáticas, planificación de aproximación, ROS 2 y comprobación física supervisada. Visión usa el modelo acordado con brazo. El diseño, la construcción y el control de bajo nivel del brazo principal corresponden a su equipo. Si su disponibilidad compromete los ensayos, el V3 contempla un manipulador experimental simplificado. El ensayo termina en la aproximación al fruto.
 
 La etiqueta YOLO `calyx` identifica el **cáliz visible**; no prueba por sí misma madurez, centro de fruta ni ubicación de pedúnculo. XYZ designa inicialmente un **punto superficial**. No mezcles campañas experimentales de modelos diferentes ni metas opcionales de Gazebo con criterios obligatorios de grado.
 
@@ -115,7 +115,7 @@ Para cada experimento registra: objetivo e hipótesis; unidad experimental; entr
 
 **Decisión:** compara una política de accesibilidad explícita con un baseline definido (p. ej. objetivo más cercano en 3D). Conserva tres resultados cuando proceda: `accesible`, `inaccesible`, `indeterminado`. No etiquetes éxito por seleccionar un objetivo sin demostrar el criterio geométrico.
 
-**Planificación:** distingue propuesta cartesiana, evaluación de factibilidad del brazo y movimiento realmente observado. Un servo que responde a XYZ no demuestra que exista una trayectoria viable.
+**Planificación:** distingue una propuesta cartesiana, la factibilidad comprobada con el modelo y el movimiento observado bajo supervisión. Un servo que responde a XYZ no demuestra que exista una trayectoria viable.
 
 **Gazebo:** identifica sensores sintéticos, geometría de colisión, motores ideales, reloj y fuentes de verdad. No permitas que el algoritmo use mallas/poses internas del simulador y luego presentes ese resultado como percepción autónoma. Distingue mock, replay, ejecución simulada y medición real. Conservar una escena histórica no valida transferencia Sim2Real.
 
