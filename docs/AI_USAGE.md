@@ -39,3 +39,5 @@ Registro del 13 de diciembre de 2026. Codex aplicó el espejo exclusivamente a l
 Registro del 13 de diciembre de 2026. Codex añadió al visor Astra Pro un panel de opacidad, rango visible, paletas y cambio de vista. Se verificaron los controles con eventos sintéticos, la igualdad de ambas copias y el arranque con cámara real.
 
 Registro del 13 de diciembre de 2026. Codex configuró la ejecución continua del visor Astra Pro con cierre por Esc o cierre de ventana. Se verificaron los dos flujos con la cámara real durante más de 30 segundos y se confirmó la igualdad de las dos copias.
+
+Registro del 13 de diciembre de 2026. Codex adaptó la asociación calibrada del antecedente al visor, preservó el origen de Depth para obtener XYZ y añadió transporte ROS 2 local de diagnóstico. Se comprobó con escenas sintéticas, capturas almacenadas y un receptor ROS 2 independiente. Queda pendiente la prueba de esta versión con cámara.

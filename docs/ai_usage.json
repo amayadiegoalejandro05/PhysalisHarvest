@@ -316,6 +316,21 @@
       ],
       "human_intervention": "El responsable solicitó quitar el límite de tiempo y guardar el trabajo en un commit local.",
       "verification": "Sintaxis Bash y Python, dos flujos reales por más de 30 segundos, comparación de las copias y revisión Git."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-13",
+      "artifact_type": "diagnóstico XYZ RGB-D y ROS 2",
+      "paths": [
+        "scripts/astra-pro/rgb_depth_view.py",
+        "scripts/astra-pro/README.md",
+        "docs/vision_arm/ESTADO_DEL_PROYECTO.md",
+        "ros2_ws/src/robot_vision_xyz/package.xml",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "El responsable solicitó migrar XYZ y ROS 2 y realizar las comprobaciones sin cámara.",
+      "verification": "Colcon, pruebas de proyección y tiempos, transporte PointStamped entre procesos y arranque del visor con datos sintéticos y capturas locales."
     }
   ]
 }
