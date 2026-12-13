@@ -25,3 +25,17 @@ Registro I07B del 11 de diciembre de 2026. Codex preparó la alineación de CI, 
 Registro del 11 de diciembre de 2026. Codex contrastó el anteproyecto V3 con el repositorio y preparó la documentación de alcance, arquitectura, hoja de ruta, protocolo experimental y estado de visión. El responsable proporcionó el alcance y autorizó el PR. La interpretación de pasajes discrepantes y la revisión académica y técnica quedan a cargo del equipo. Los resultados de verificación se registran en el PR.
 
 Registro del 11 de diciembre de 2026. A solicitud del responsable, Codex corrigió el protocolo experimental del PR #20 para precisar el ajuste durante el piloto, el cierre de parámetros y criterios, y la evaluación final independiente. La revisión académica corresponde al equipo. La verificación comprende el diff, la coherencia del protocolo y la validez del registro JSON.
+
+Registro del 13 de diciembre de 2026. A solicitud del responsable, Codex preparó en `scripts/astra-pro/` los comandos y el visor local de prueba RGB y Depth. La superposición es aproximada y los originales quedan fuera del repositorio. Se verificaron la igualdad de las dos copias, la sintaxis Bash y una ejecución breve con la cámara real.
+
+Registro del 13 de diciembre de 2026. Codex incorporó una calibración guiada RGB–Depth y adaptó el visor local para reproyectar Depth con el ajuste DLT del antecedente autorizado. Se verificaron sintaxis, intrínsecos con el sensor y ajuste en una prueba sintética. La calibración física queda pendiente de las cuatro poses de la caja.
+
+Registro del 13 de diciembre de 2026. Codex recuperó la matriz DLT histórica y sus intrínsecos del banco anterior y configuró el visor para superponer Depth sobre RGB con espejo de ambas capas. La matriz queda fuera de Git. Se verificó el arranque con la Astra Pro y el guardado de una vista; el error de registro del montaje actual queda sin medir.
+
+Registro del 13 de diciembre de 2026. Codex ajustó el visor para conservar la orientación RGB original y consultar Z axial en el píxel RGB mediante la proyección histórica. Se comprobó con una vista de la cámara real y se comparó su orientación con el JPEG original.
+
+Registro del 13 de diciembre de 2026. Codex aplicó el espejo exclusivamente a la capa Depth después de la reproyección, a solicitud del responsable. Se comprobó la inversión con una matriz sintética asimétrica y la igualdad de ambas copias.
+
+Registro del 13 de diciembre de 2026. Codex añadió al visor Astra Pro un panel de opacidad, rango visible, paletas y cambio de vista. Se verificaron los controles con eventos sintéticos, la igualdad de ambas copias y el arranque con cámara real.
+
+Registro del 13 de diciembre de 2026. Codex configuró la ejecución continua del visor Astra Pro con cierre por Esc o cierre de ventana. Se verificaron los dos flujos con la cámara real durante más de 30 segundos y se confirmó la igualdad de las dos copias.

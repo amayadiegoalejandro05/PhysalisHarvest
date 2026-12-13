@@ -211,6 +211,111 @@
       ],
       "human_intervention": "El responsable indicó el alcance de desarrollo, piloto y evaluación final y autorizó actualizar el PR #20. Revisión académica pendiente.",
       "verification": "Revisión del diff y de la coherencia del protocolo, validación del registro JSON y comprobación de contexto Git."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-13",
+      "artifact_type": "comandos y visor local de diagnóstico Astra Pro",
+      "paths": [
+        "scripts/astra-pro/README.md",
+        "scripts/astra-pro/openni_capture.cpp",
+        "scripts/astra-pro/probar_camara.sh",
+        "scripts/astra-pro/rgb_depth_view.py",
+        "scripts/astra-pro/uvc_capture.cpp",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "El responsable solicitó una copia de prueba dentro del clon y otra en el Escritorio, y aplicó previamente la regla udev.",
+      "verification": "Comparación de las dos copias, sintaxis Bash y ejecución del visor con RGB y Depth de la cámara real."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-13",
+      "artifact_type": "integración local de calibración guiada y visor RGB–Depth",
+      "paths": [
+        "scripts/astra-pro/README.md",
+        "scripts/astra-pro/probar_camara.sh",
+        "scripts/astra-pro/openni_capture.cpp",
+        "scripts/astra-pro/rgb_depth_view.py",
+        "scripts/astra-pro/calibracion_gui.py",
+        "scripts/astra-pro/calibrar_con_caja.py",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "El responsable autorizó el uso del código de calibración del repositorio antecedente. Pendiente aportar las poses físicas.",
+      "verification": "Sintaxis, compilación, consulta real de intrínsecos, DLT sobre una pose sintética reservada y comparación de las dos carpetas."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-13",
+      "artifact_type": "recuperación de calibración histórica y vista RGB–Depth en espejo",
+      "paths": [
+        "scripts/astra-pro/README.md",
+        "scripts/astra-pro/openni_capture.cpp",
+        "scripts/astra-pro/probar_camara.sh",
+        "scripts/astra-pro/rgb_depth_view.py",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "El responsable pidió recuperar la calibración existente y mostrar la superposición en espejo.",
+      "verification": "Integridad de la matriz, comparación de ambas copias, sintaxis Bash y ejecución con cámara real."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-13",
+      "artifact_type": "ajuste de superposición RGB–Depth y lectura de Z axial",
+      "paths": [
+        "scripts/astra-pro/rgb_depth_view.py",
+        "scripts/astra-pro/README.md",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "El responsable indicó conservar la orientación RGB y adaptar Depth a la imagen de color.",
+      "verification": "Ejecución con cámara real, comparación de orientación con JPEG original, igualdad de ambas copias y revisión del diff."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-13",
+      "artifact_type": "espejo horizontal exclusivo de Depth",
+      "paths": [
+        "scripts/astra-pro/rgb_depth_view.py",
+        "scripts/astra-pro/README.md",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "El responsable solicitó reflejar únicamente Depth.",
+      "verification": "Análisis sintáctico, comprobación del único cv2.flip con datos sintéticos y comparación de ambas copias."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-13",
+      "artifact_type": "panel de visualización y escala de colores Depth",
+      "paths": [
+        "scripts/astra-pro/rgb_depth_view.py",
+        "scripts/astra-pro/README.md",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "El responsable solicitó una interfaz más clara con ajustes de visualización Depth.",
+      "verification": "Pruebas de deslizadores, paleta y restauración mediante eventos sintéticos, comparación de copias y captura real."
+    },
+    {
+      "tool": "Codex",
+      "date": "2026-12-13",
+      "artifact_type": "ejecución continua del visor Astra Pro",
+      "paths": [
+        "scripts/astra-pro/README.md",
+        "scripts/astra-pro/calibracion_gui.py",
+        "scripts/astra-pro/calibrar_con_caja.py",
+        "scripts/astra-pro/openni_capture.cpp",
+        "scripts/astra-pro/probar_camara.sh",
+        "scripts/astra-pro/rgb_depth_view.py",
+        "scripts/astra-pro/uvc_capture.cpp",
+        "docs/AI_USAGE.md",
+        "docs/ai_usage.json"
+      ],
+      "human_intervention": "El responsable solicitó quitar el límite de tiempo y guardar el trabajo en un commit local.",
+      "verification": "Sintaxis Bash y Python, dos flujos reales por más de 30 segundos, comparación de las copias y revisión Git."
     }
   ]
 }
